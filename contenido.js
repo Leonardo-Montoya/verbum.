@@ -1,50 +1,13 @@
-
+// Contenido formativo inicial. Las citas breves se identifican con su fuente.
 const contenido = [
-    {
-        tipo: "Sagrada Escritura",
-        frase: "El Señor es mi pastor, nada me falta.",
-        fuente: "Salmo 23, 1",
-        tema: "Confianza",
-        titulo: "La confianza en Dios",
-        catequesis: "Dios cuida de nosotros como un pastor cuida de sus ovejas. Jesús es el Buen Pastor que entrega su vida por nosotros.",
-        fundamento: "Juan 10, 11-18; Catecismo 302-305."
-    },
-    {
-        tipo: "Catecismo",
-        frase: "La oración es la elevación del alma a Dios.",
-        fuente: "Catecismo 2559 (fragmento)",
-        tema: "Oración",
-        titulo: "El encuentro con Dios",
-        catequesis: "La oración es una relación viva con Dios. Por medio de ella reconocemos nuestra necesidad de su gracia y aprendemos a confiar en Él.",
-        fundamento: "Catecismo 2558-2565."
-    },
-    {
-        tipo: "Santos",
-        frase: "Nada te turbe, nada te espante.",
-        fuente: "Santa Teresa de Jesús",
-        tema: "Esperanza",
-        titulo: "Descansar en Dios",
-        catequesis: "La esperanza cristiana nos permite confiar en Dios incluso en medio de las dificultades y sufrimientos.",
-        fundamento: "Catecismo 1817-1821."
-    },
-    {
-        tipo: "Magisterio",
-        frase: "Dios es amor.",
-        fuente: "Benedicto XVI, Deus caritas est, 1; 1 Juan 4, 16",
-        tema: "Caridad",
-        titulo: "El amor cristiano",
-        catequesis: "La vida cristiana nace del encuentro con el amor de Dios. Este amor nos impulsa a amar al prójimo y entregarnos generosamente.",
-        fundamento: "Deus caritas est, 1; Catecismo 1822-1829."
-    }
+  {tipo:"Sagrada Escritura",frase:"El Señor es mi pastor, nada me falta.",fuente:"Salmo 23, 1",tema:"Confianza",titulo:"Confiar en el cuidado de Dios",catequesis:"La imagen del pastor expresa cercanía, cuidado y guía. La fe no significa que nunca tendremos dificultades, sino que podemos atravesarlas confiando en que Dios no nos abandona.",fundamento:"Salmo 23; Juan 10, 11-16; Catecismo de la Iglesia Católica (CIC), 302-314.",enlace:"https://www.vatican.va/archive/catechism_sp/p1s2c1p4_sp.html"},
+  {tipo:"Catecismo",frase:"La oración es la elevación del alma a Dios.",fuente:"CIC 2559 (fragmento)",tema:"Oración",titulo:"Aprender a orar",catequesis:"La oración es una relación viva con Dios. No consiste solamente en repetir palabras: también es escuchar, agradecer, pedir perdón y poner la vida delante del Padre.",fundamento:"CIC 2558-2565, sobre la oración cristiana.",enlace:"https://www.vatican.va/archive/catechism_sp/p4_sp.html"},
+  {tipo:"Santos",frase:"Nada te turbe, nada te espante; quien a Dios tiene nada le falta.",fuente:"Santa Teresa de Jesús, poema «Nada te turbe» (fragmento)",tema:"Esperanza",titulo:"La esperanza en medio de la dificultad",catequesis:"La esperanza cristiana no niega el dolor. Nos sostiene porque se apoya en la fidelidad de Dios y en la promesa de la vida eterna.",fundamento:"Romanos 5, 1-5; CIC 1817-1821.",enlace:"https://www.vatican.va/archive/catechism_sp/p3s1c1a7_sp.html"},
+  {tipo:"Magisterio",frase:"Dios es amor, y quien permanece en el amor permanece en Dios.",fuente:"1 Juan 4, 16; retomado en Deus caritas est, 1",tema:"Caridad",titulo:"Permanecer en el amor",catequesis:"El amor cristiano nace de la iniciativa de Dios. Al sabernos amados por Él, aprendemos a amar al prójimo con obras concretas, especialmente a quien necesita ayuda.",fundamento:"1 Juan 4, 7-21; Benedicto XVI, Deus caritas est, 1; CIC 1822-1829.",enlace:"https://www.vatican.va/content/benedict-xvi/es/encyclicals/documents/hf_ben-xvi_enc_20051225_deus-caritas-est.html"},
+  {tipo:"Sagrada Escritura",frase:"Bienaventurados los que trabajan por la paz, porque serán llamados hijos de Dios.",fuente:"Mateo 5, 9",tema:"Paz",titulo:"Ser constructores de paz",catequesis:"La paz evangélica no es indiferencia ante la injusticia. Es trabajar por la reconciliación, la verdad y la dignidad de cada persona, empezando por nuestras relaciones cercanas.",fundamento:"Mateo 5, 1-12; CIC 2304-2305.",enlace:"https://www.vatican.va/archive/catechism_sp/p3s2c2a5_sp.html"},
+  {tipo:"Sagrada Escritura",frase:"Permanezcan en mi amor.",fuente:"Juan 15, 9",tema:"Amor",titulo:"Vivir unidos a Jesús",catequesis:"Jesús invita a permanecer en su amor. La vida cristiana se alimenta de la oración, los sacramentos y el amor concreto al prójimo.",fundamento:"Juan 15, 1-17; CIC 2074.",enlace:"https://www.vatican.va/archive/catechism_sp/p3s2c1a1_sp.html"},
+  {tipo:"Catecismo",frase:"La fe es la virtud teologal por la que creemos en Dios.",fuente:"CIC 1814 (inicio del número)",tema:"Fe",titulo:"Creer es responder a Dios",catequesis:"La fe es un don de Dios y una respuesta libre de la persona. Creer implica confiar en Él y procurar que esa confianza transforme nuestras decisiones.",fundamento:"CIC 1814-1816; Hebreos 11, 1-6.",enlace:"https://www.vatican.va/archive/catechism_sp/p3s1c1a7_sp.html"},
+  {tipo:"Santos",frase:"Comienza haciendo lo que es necesario, después lo que es posible y de repente estarás haciendo lo imposible.",fuente:"Atribución popular a san Francisco de Asís; atribución no verificada",tema:"Perseverancia",titulo:"Crecer paso a paso",catequesis:"La santidad se construye en la fidelidad de cada día. En lugar de desanimarnos por lo que todavía no logramos, podemos comenzar con pequeños actos de amor y responsabilidad.",fundamento:"Lucas 16, 10; CIC 2013. La frase se presenta como atribución popular, no como cita comprobada del santo.",enlace:"https://www.vatican.va/archive/catechism_sp/p3s1c3a2_sp.html"},
+  {tipo:"Magisterio",frase:"La familia es el lugar donde los padres se convierten en los primeros maestros de la fe para sus hijos.",fuente:"Paráfrasis formativa basada en CIC 1656-1657; no es cita textual",tema:"Familia",titulo:"La fe también se transmite en casa",catequesis:"La familia cristiana está llamada a ser una comunidad de fe, esperanza y caridad. La oración compartida, el perdón y el servicio cotidiano pueden hacer visible el amor de Dios.",fundamento:"CIC 1655-1658; Lumen gentium, 11.",enlace:"https://www.vatican.va/archive/catechism_sp/p3s2c2a4_sp.html"},
+  {tipo:"Sagrada Escritura",frase:"No temas, porque yo estoy contigo.",fuente:"Isaías 41, 10 (fragmento)",tema:"Ánimo",titulo:"Dios está contigo",catequesis:"En los momentos de incertidumbre podemos recordar que Dios acompaña a su pueblo. Esta promesa invita a la confianza y a seguir haciendo el bien, incluso cuando cuesta.",fundamento:"Isaías 41, 8-13; Mateo 28, 20.",enlace:"https://www.vatican.va/archive/catechism_sp/p1s2c1p2_sp.html"}
 ];
-contenido[0].enlace =
-    "https://www.vatican.va/archive/catechism_sp/index_sp.html";
-
-contenido[1].enlace =
-    "https://www.vatican.va/archive/catechism_sp/p4s1_sp.html";
-
-contenido[2].enlace =
-    "https://www.vatican.va/content/dam/wss/archive/catechism_sp/p3s1c1a7_sp.html";
-
-contenido[3].enlace =
-    "https://www.vatican.va/content/benedict-xvi/es/encyclicals/documents/hf_ben-xvi_enc_20051225_deus-caritas-est.html";

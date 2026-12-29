@@ -1,369 +1,183 @@
-
-const boton = document.getElementById("botonCatequesis");
-const versiculo = document.getElementById("versiculo");
-const catequesis = document.getElementById("catequesis");
-const otraFrase = document.getElementById("otraFrase");
-const buscador = document.getElementById("buscador");
-const guardarFavorito = document.getElementById("guardarFavorito");
-const verFavoritos = document.getElementById("verFavoritos");
-const listaFavoritos = document.getElementById("listaFavoritos");
-const botonModo = document.getElementById("modoOscuro");
-const categorias = document.querySelectorAll("#categorias button");
-
-let contenidoFiltrado = contenido;
+// VERBUM — lógica principal
+const $ = (id) => document.getElementById(id);
+const versiculo = $("versiculo");
+const catequesis = $("catequesis");
+const botonCatequesis = $("botonCatequesis");
+const guardarFavorito = $("guardarFavorito");
+const buscador = $("buscador");
+let contenidoFiltrado = [...contenido];
 let categoriaActual = "Todos";
-let favoritos = JSON.parse(localStorage.getItem("favoritos") || "[]");
+let indice = 0;
+let favoritos = cargarFavoritos();
 
-// FRASE DEL DÍA
-
-function obtenerIndiceDelDia() {
-    const hoy = new Date();
-
-    const dias = Math.floor(
-        Date.UTC(
-            hoy.getFullYear(),
-            hoy.getMonth(),
-            hoy.getDate()
-        ) / 86400000
-    );
-
-    return contenidoFiltrado.length
-        ? dias % contenidoFiltrado.length
-        : 0;
+function cargarFavoritos() {
+  try { return JSON.parse(localStorage.getItem("verbum-favoritos") || "[]"); }
+  catch { return []; }
 }
-
-let indice = obtenerIndiceDelDia();
-
-// MOSTRAR CONTENIDO
-
-function mostrarFrase() {
-    const entrada = contenidoFiltrado[indice];
-
-    catequesis.hidden = true;
-    boton.textContent = "Ver catequesis";
-
-    if (!entrada) {
-        versiculo.textContent = "No encontramos resultados.";
-        document.getElementById("tipo").textContent = "";
-        document.getElementById("fuente").textContent = "";
-
-        boton.hidden = true;
-        otraFrase.hidden = true;
-        guardarFavorito.hidden = true;
-        versiculo.disabled = true;
-
-        return;
-    }
-
-    boton.hidden = false;
-    otraFrase.hidden = false;
-    guardarFavorito.hidden = false;
-    versiculo.disabled = false;
-
-    document.getElementById("tipo").textContent = entrada.tipo;
-    versiculo.textContent = entrada.frase;
-    document.getElementById("fuente").textContent = entrada.fuente;
-
-    document.getElementById("tituloCatequesis").textContent = entrada.titulo;
-    document.getElementById("textoCatequesis").textContent = entrada.catequesis;
-    document.getElementById("fundamento").textContent = entrada.fundamento;
-
-    actualizarFavorito();
+function guardarFavoritosEnEquipo() {
+  try { localStorage.setItem("verbum-favoritos", JSON.stringify(favoritos)); }
+  catch { $("mensajeCopia").textContent = "No fue posible guardar en este navegador."; }
 }
-
-// ABRIR Y CERRAR CATEQUESIS
-
-function mostrarCatequesis() {
-    catequesis.hidden = !catequesis.hidden;
-
-    boton.textContent = catequesis.hidden
-        ? "Ver catequesis"
-        : "Cerrar catequesis";
-}
-
-// CAMBIAR FRASE
-
-function cambiarFrase() {
-    if (contenidoFiltrado.length === 0) return;
-
-    indice = (indice + 1) % contenidoFiltrado.length;
-
-    mostrarFrase();
-}
-
-// BUSCADOR
-
 function normalizar(texto) {
-    return texto
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "");
+  return String(texto).toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 }
-
-function buscarContenido() {
-    const consulta = normalizar(buscador.value.trim());
-
-    contenidoFiltrado = contenido.filter(entrada => {
-        const coincideCategoria =
-            categoriaActual === "Todos" ||
-            entrada.tipo === categoriaActual;
-
-        const textoCompleto = normalizar(
-            Object.values(entrada).join(" ")
-        );
-
-        return coincideCategoria &&
-            textoCompleto.includes(consulta);
-    });
-
-    const cantidad = contenidoFiltrado.length;
-
-    document.getElementById("resultadosBusqueda").textContent =
-        consulta ? cantidad + " resultados" : "";
-
-    indice = consulta ? 0 : obtenerIndiceDelDia();
-
-    mostrarFrase();
+function mostrarFrase() {
+  const entrada = contenidoFiltrado[indice];
+  const sinResultados = !entrada;
+  ["tipo","versiculo","fuente","botonCatequesis","otraFrase","guardarFavorito"].forEach(id => {
+    const elemento = $(id); if (elemento) elemento.hidden = sinResultados;
+  });
+  if (sinResultados) {
+    $("resultadosBusqueda").textContent = "No encontramos reflexiones con esa búsqueda. Prueba con otra palabra.";
+    catequesis.hidden = true;
+    return;
+  }
+  $("tipo").textContent = entrada.tipo;
+  versiculo.textContent = entrada.frase;
+  $("fuente").textContent = entrada.fuente;
+  $("tituloCatequesis").textContent = entrada.titulo;
+  $("textoCatequesis").textContent = entrada.catequesis;
+  $("fundamento").textContent = entrada.fundamento;
+  $("enlaceOficial").href = entrada.enlace || "https://www.vatican.va/archive/catechism_sp/index_sp.html";
+  catequesis.hidden = true;
+  botonCatequesis.textContent = "Leer reflexión";
+  actualizarBotonFavorito();
+  $("resultadosBusqueda").textContent = `${contenidoFiltrado.length} ${contenidoFiltrado.length === 1 ? "reflexión" : "reflexiones"}`;
 }
-
-// CATEGORÍAS
-
-function filtrarContenido(tipo) {
-    categoriaActual = tipo;
-    buscarContenido();
+function actualizarBotonFavorito() {
+  const entrada = contenidoFiltrado[indice];
+  const existe = entrada && favoritos.some(item => item.frase === entrada.frase && item.fuente === entrada.fuente);
+  guardarFavorito.textContent = existe ? "♥ Guardado" : "♡ Guardar";
+  guardarFavorito.setAttribute("aria-pressed", String(Boolean(existe)));
 }
-
-categorias.forEach(categoria => {
-    categoria.addEventListener("click", () => {
-        filtrarContenido(categoria.dataset.tipo);
-
-        categorias.forEach(elemento => {
-            elemento.classList.remove("activo");
-        });
-
-        categoria.classList.add("activo");
-    });
-});
-
-// FAVORITOS
-
-function actualizarFavorito() {
-    const entrada = contenidoFiltrado[indice];
-
-    const existe = entrada && favoritos.some(
-        item => item.frase === entrada.frase
-    );
-
-    guardarFavorito.textContent = existe
-        ? "♥ Quitar favorito"
-        : "♡ Guardar favorito";
+function filtrarContenido() {
+  const consulta = normalizar(buscador.value.trim());
+  contenidoFiltrado = contenido.filter(entrada => {
+    const coincideCategoria = categoriaActual === "Todos" || entrada.tipo === categoriaActual;
+    const coincideTexto = normalizar(Object.values(entrada).join(" ")).includes(consulta);
+    return coincideCategoria && coincideTexto;
+  });
+  indice = 0;
+  mostrarFrase();
 }
-
-function guardarFrase() {
-    const entrada = contenidoFiltrado[indice];
-
-    if (!entrada) return;
-
-    const existe = favoritos.some(
-        item => item.frase === entrada.frase
-    );
-
-    if (existe) {
-        favoritos = favoritos.filter(
-            item => item.frase !== entrada.frase
-        );
-    } else {
-        favoritos.push(entrada);
-    }
-
-    localStorage.setItem(
-        "favoritos",
-        JSON.stringify(favoritos)
-    );
-const enlaceOficial = document.getElementById("enlaceOficial");
-
-enlaceOficial.href = entrada.enlace || "#";
-enlaceOficial.hidden = !entrada.enlace;
-    actualizarFavorito();
-    mostrarFavoritos();
-}
-
 function mostrarFavoritos() {
-    const contenedor = document.getElementById("favoritosContenido");
-
-    contenedor.replaceChildren();
-
-    if (favoritos.length === 0) {
-        contenedor.textContent =
-            "Todavía no tienes frases guardadas.";
-
-        return;
-    }
-
-    favoritos.forEach(entrada => {
-        const tarjeta = document.createElement("article");
-        tarjeta.className = "tarjetaFavorito";
-
-        const frase = document.createElement("h3");
-        frase.textContent = entrada.frase;
-
-        const fuente = document.createElement("p");
-        fuente.textContent = entrada.fuente;
-
-        const texto = document.createElement("p");
-        texto.textContent = entrada.catequesis;
-
-        tarjeta.append(frase, fuente, texto);
-        contenedor.appendChild(tarjeta);
-    });
+  const contenedor = $("favoritosContenido");
+  contenedor.replaceChildren();
+  if (!favoritos.length) {
+    const p = document.createElement("p"); p.className = "vacio"; p.textContent = "Todavía no guardas reflexiones. Usa el botón «Guardar» para conservar una.";
+    contenedor.appendChild(p); return;
+  }
+  favoritos.forEach((entrada, posicion) => {
+    const tarjeta = document.createElement("article"); tarjeta.className = "favorito-item";
+    const h = document.createElement("h4"); h.textContent = entrada.frase;
+    const fuente = document.createElement("p"); fuente.textContent = entrada.fuente;
+    const reflexion = document.createElement("p"); reflexion.textContent = entrada.catequesis;
+    const quitar = document.createElement("button"); quitar.className = "boton-secundario"; quitar.type = "button"; quitar.textContent = "Quitar de favoritos";
+    quitar.addEventListener("click", () => { favoritos.splice(posicion,1); guardarFavoritosEnEquipo(); mostrarFavoritos(); actualizarBotonFavorito(); });
+    tarjeta.append(h,fuente,reflexion,quitar); contenedor.appendChild(tarjeta);
+  });
+}
+function compartirReflexion() {
+  const entrada = contenidoFiltrado[indice]; if (!entrada) return;
+  const texto = `${entrada.frase}\n${entrada.fuente}\n\n${entrada.catequesis}\n\n— Verbum`;
+  const url = `https://wa.me/?text=${encodeURIComponent(texto)}`;
+  window.open(url, "_blank", "noopener,noreferrer");
+}
+async function copiarReflexion() {
+  const entrada = contenidoFiltrado[indice]; if (!entrada) return;
+  const texto = `${entrada.frase}\n${entrada.fuente}\n\n${entrada.titulo}\n${entrada.catequesis}\n\nPara profundizar: ${entrada.fundamento}\n\nVerbum — reflexión formativa`;
+  try { await navigator.clipboard.writeText(texto); $("mensajeCopia").textContent = "Reflexión copiada."; }
+  catch { $("mensajeCopia").textContent = "Tu navegador no permitió copiar automáticamente. Puedes seleccionar el texto y copiarlo."; }
 }
 
-// MODO OSCURO
+botonCatequesis.addEventListener("click", () => {
+  catequesis.hidden = !catequesis.hidden;
+  botonCatequesis.textContent = catequesis.hidden ? "Leer reflexión" : "Ocultar reflexión";
+});
+$("otraFrase").addEventListener("click", () => { if (!contenidoFiltrado.length) return; indice = (indice + 1) % contenidoFiltrado.length; mostrarFrase(); });
+guardarFavorito.addEventListener("click", () => {
+  const entrada = contenidoFiltrado[indice]; if (!entrada) return;
+  const existe = favoritos.some(item => item.frase === entrada.frase && item.fuente === entrada.fuente);
+  favoritos = existe ? favoritos.filter(item => !(item.frase === entrada.frase && item.fuente === entrada.fuente)) : [...favoritos,entrada];
+  guardarFavoritosEnEquipo(); actualizarBotonFavorito();
+});
+$("verFavoritos").addEventListener("click", () => {
+  const lista = $("listaFavoritos"); lista.hidden = !lista.hidden;
+  $("verFavoritos").textContent = lista.hidden ? "Mostrar favoritos" : "Ocultar favoritos";
+  if (!lista.hidden) mostrarFavoritos();
+});
+$("compartirWhatsApp").addEventListener("click", compartirReflexion);
+$("copiarCatequesis").addEventListener("click", copiarReflexion);
+buscador.addEventListener("input", filtrarContenido);
+document.querySelectorAll("#categorias button").forEach(boton => boton.addEventListener("click", () => {
+  categoriaActual = boton.dataset.tipo;
+  document.querySelectorAll("#categorias button").forEach(b => b.classList.toggle("activo", b === boton));
+  filtrarContenido();
+}));
 
+// Tema claro/oscuro, conservado en este dispositivo.
+const botonModo = $("modoOscuro");
 function aplicarTema(tema) {
-    document.body.classList.toggle(
-        "oscuro",
-        tema === "oscuro"
-    );
-
-    botonModo.textContent =
-        tema === "oscuro" ? "☀" : "☾";
-
-    localStorage.setItem("tema", tema);
+  document.body.classList.toggle("oscuro", tema === "oscuro");
+  botonModo.textContent = tema === "oscuro" ? "☀" : "☾";
+  botonModo.setAttribute("aria-label", tema === "oscuro" ? "Activar tema claro" : "Activar tema oscuro");
+  try { localStorage.setItem("verbum-tema", tema); } catch {}
 }
-
-botonModo.addEventListener("click", () => {
-    const oscuro = document.body.classList.contains("oscuro");
-
-    aplicarTema(oscuro ? "claro" : "oscuro");
-});
-
-// FECHA
-
-const hoy = new Date();
-
-document.getElementById("fecha").textContent =
-    hoy.toLocaleDateString("es-MX", {
-        weekday: "long",
-        day: "numeric",
-        month: "long",
-        year: "numeric"
-    });
-
-// EVENTOS
-
-boton.addEventListener("click", mostrarCatequesis);
-versiculo.addEventListener("click", mostrarCatequesis);
-otraFrase.addEventListener("click", cambiarFrase);
-buscador.addEventListener("input", buscarContenido);
-guardarFavorito.addEventListener("click", guardarFrase);
-
-verFavoritos.addEventListener("click", () => {
-    listaFavoritos.hidden = !listaFavoritos.hidden;
-    mostrarFavoritos();
-});
-
-// INICIAR VERBUM
-
-categorias[0].classList.add("activo");
-
-const temaGuardado = localStorage.getItem("tema") || "claro";
-
+let temaGuardado = "claro";
+try { temaGuardado = localStorage.getItem("verbum-tema") || "claro"; } catch {}
 aplicarTema(temaGuardado);
+
+// Fecha local y orientación del tiempo litúrgico.
+const ahora = new Date();
+$("fecha").textContent = ahora.toLocaleDateString("es-MX", {weekday:"long",day:"numeric",month:"long",year:"numeric"});
+$("tiempoLiturgico").textContent = obtenerTiempoLiturgico(ahora);
+
+// Biblioteca filtrable.
+const contenedorBiblioteca = $("documentosBiblioteca");
+function mostrarDocumentos(consulta = "") {
+  contenedorBiblioteca.replaceChildren();
+  const filtrados = documentos.filter(doc => normalizar(`${doc.titulo} ${doc.categoria} ${doc.descripcion}`).includes(normalizar(consulta)));
+  if (!filtrados.length) { const p=document.createElement("p"); p.className="vacio"; p.textContent="No encontramos documentos."; contenedorBiblioteca.appendChild(p); return; }
+  filtrados.forEach(doc => {
+    const a=document.createElement("a"); a.className="documento"; a.href=doc.url; a.target="_blank"; a.rel="noopener noreferrer";
+    const icon=document.createElement("span"); icon.className="documento-icono"; icon.textContent=doc.icono;
+    const datos=document.createElement("span"); const titulo=document.createElement("strong"); titulo.textContent=doc.titulo; const descripcion=document.createElement("small"); descripcion.textContent=`${doc.categoria} · ${doc.descripcion}`;
+    datos.append(titulo,descripcion); const flecha=document.createElement("b"); flecha.textContent="↗"; a.append(icon,datos,flecha); contenedorBiblioteca.appendChild(a);
+  });
+}
+$("buscarDocumento").addEventListener("input", e => mostrarDocumentos(e.target.value));
+mostrarDocumentos();
+
+// Oraciones desplegables.
+const contenedorOraciones = $("listaOraciones");
+oraciones.forEach(oracion => {
+  const details=document.createElement("details"); details.className="oracion";
+  const summary=document.createElement("summary"); summary.textContent=oracion.titulo;
+  const p=document.createElement("p"); p.textContent=oracion.texto;
+  details.append(summary,p); contenedorOraciones.appendChild(details);
+});
+
+// Guía de Rosario: misterios y contador de diez Ave Marías.
+let grupoMisterio = 0, indiceMisterio = 0, cuentaAveMaria = 0;
+function mostrarMisterio() {
+  const grupo=misteriosRosario[grupoMisterio];
+  $("tipoMisterio").textContent=grupo.tipo;
+  $("nombreMisterio").textContent=grupo.nombres[indiceMisterio];
+  $("contadorRosario").textContent=`Ave María ${cuentaAveMaria} de 10`;
+  $("barraRosario").style.width=`${cuentaAveMaria*10}%`;
+  $("guiaRosario").textContent=cuentaAveMaria===10 ? "Has completado las diez Ave Marías de este misterio. Puedes pasar al siguiente." : "Contempla este misterio y reza un Ave María por cada cuenta.";
+}
+$("rezarAveMaria").addEventListener("click", () => { cuentaAveMaria=Math.min(10,cuentaAveMaria+1); mostrarMisterio(); });
+$("siguienteMisterio").addEventListener("click", () => {
+  indiceMisterio++;
+  if (indiceMisterio>=5) { indiceMisterio=0; grupoMisterio=(grupoMisterio+1)%misteriosRosario.length; }
+  cuentaAveMaria=0; mostrarMisterio();
+});
+$("reiniciarRosario").addEventListener("click", () => { grupoMisterio=0; indiceMisterio=0; cuentaAveMaria=0; mostrarMisterio(); });
+mostrarMisterio();
+
+// Registrar el service worker para habilitar la instalación PWA cuando se aloje por HTTPS.
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(error => console.info("No se pudo registrar el service worker:", error)));
+}
 mostrarFrase();
-// COMPARTIR CONTENIDO
-
-function obtenerTextoCompartir() {
-    const entrada = contenidoFiltrado[indice];
-
-    if (!entrada) return "";
-
-    return `VERBUM | Palabra para tu vida
-
-"${entrada.frase}"
-
-${entrada.fuente}
-
-${entrada.titulo}
-
-${entrada.catequesis}
-
-Fundamento doctrinal:
-${entrada.fundamento}
-
-${entrada.enlace || ""}
-
-Catequesis explicativa de Verbum.`;
-}
-
-// WHATSAPP
-
-document.getElementById("compartirWhatsApp")
-    .addEventListener("click", () => {
-
-        const texto = obtenerTextoCompartir();
-
-        if (!texto) return;
-
-        const url = "https://wa.me/?text=" +
-            encodeURIComponent(texto);
-
-        window.open(url, "_blank", "noopener,noreferrer");
-    });
-
-// COPIAR CATEQUESIS
-
-document.getElementById("copiarCatequesis")
-    .addEventListener("click", async () => {
-
-        const texto = obtenerTextoCompartir();
-
-        if (!texto) return;
-
-        const mensaje = document.getElementById("mensajeCopia");
-
-        try {
-            await navigator.clipboard.writeText(texto);
-
-            mensaje.textContent = "¡Catequesis copiada!";
-
-        } catch (error) {
-
-            mensaje.textContent =
-                "No se pudo copiar automáticamente.";
-        }
-
-        setTimeout(() => {
-            mensaje.textContent = "";
-        }, 3000);
-    });
-    // REGISTRAR APLICACIÓN PWA
-
-if ("serviceWorker" in navigator) {
-
-    window.addEventListener("load", () => {
-
-        navigator.serviceWorker
-            .register("./sw.js")
-
-            .then(registro => {
-
-                console.log(
-                    "Verbum PWA registrada",
-                    registro
-                );
-
-            })
-
-            .catch(error => {
-
-                console.error(
-                    "Error al registrar Verbum",
-                    error
-                );
-
-            });
-
-    });
-
-}

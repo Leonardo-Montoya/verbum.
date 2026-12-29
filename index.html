@@ -1,454 +1,119 @@
-
 <!DOCTYPE html>
-<html lang="es-MX">
-
+<html lang="es">
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <meta name="description"
-          content="Verbum: Palabra para tu vida. Escritura, Tradición y Magisterio de la Iglesia Católica.">
-
-    <title>Verbum | Palabra para tu vida</title>
-
-    <link rel="stylesheet" href="style.css">
-
-    <link rel="manifest" href="manifest.json">
-
-    <link rel="icon" href="icono.svg" type="image/svg+xml">
-
-    <link rel="apple-touch-icon" href="icono-180.png">
-
-    <meta name="theme-color" content="#345b48">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Verbum: un espacio gratuito para conocer, profundizar y vivir la fe católica.">
+  <meta name="theme-color" content="#345b48">
+  <title>Verbum — Palabra para tu vida</title>
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icono-180.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-    <!-- MODO OSCURO -->
-
-    <button id="modoOscuro" aria-label="Cambiar tema">
-        ☾
-    </button>
-
-
-    <!-- ENCABEZADO -->
-
-    <header class="encabezado" id="inicio">
-
-        <h1>Verbum</h1>
-
-        <h2>Palabra para tu vida</h2>
-
-        <p id="fecha"></p>
-
-        <p id="tiempoLiturgico"></p>
-
-    </header>
-
-
-    <!-- MENÚ PRINCIPAL -->
-
-    <nav class="menuPrincipal">
-
-        <a href="#inicio">Inicio</a>
-
-        <a href="#evangelio">Evangelio</a>
-
-        <a href="#santos">Santos</a>
-
-        <a href="#biblioteca">Biblioteca</a>
-
-        <a href="#oraciones">Oraciones</a>
-
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+  <header class="encabezado" id="inicio">
+    <div class="barra-superior">
+      <a class="marca" href="#inicio" aria-label="Verbum, inicio"><img src="icono.svg" alt="" width="38" height="38"><span>Verbum</span></a>
+      <button id="modoOscuro" class="boton-icono" type="button" aria-label="Cambiar tema" title="Cambiar tema">☾</button>
+    </div>
+    <div class="hero">
+      <p class="sobretitulo">PALABRA PARA TU VIDA</p>
+      <h1>Conoce. Profundiza. Vive.</h1>
+      <p>Un espacio para acercarte a Dios y crecer en la fe católica, un día a la vez.</p>
+      <div class="datos-dia">
+        <span id="fecha"></span><span class="punto">·</span><span id="tiempoLiturgico">Tiempo litúrgico</span>
+      </div>
+    </div>
+    <nav class="menu" aria-label="Navegación principal">
+      <a href="#evangelio">Evangelio</a><a href="#santos">Santos</a><a href="#biblioteca">Biblioteca</a><a href="#oraciones">Oraciones</a>
     </nav>
+  </header>
 
+  <main id="contenido" class="contenedor">
+    <section class="bienvenida">
+      <div><p class="sobretitulo">UN MOMENTO CON DIOS</p><h2>Alimenta tu fe cada día</h2><p>Lee, medita y descubre cómo llevar el Evangelio a tu vida cotidiana.</p></div>
+      <div class="cruz-decorativa" aria-hidden="true">✝</div>
+    </section>
 
-    <main>
-
-        <!-- BUSCADOR -->
-
-        <div id="contenedorBuscador">
-
-            <input
-                type="search"
-                id="buscador"
-                placeholder="Busca un tema, santo o versículo..."
-                aria-label="Buscar contenido"
-            >
-
-            <p id="resultadosBusqueda"></p>
-
+    <section class="seccion" aria-labelledby="titulo-palabra">
+      <div class="encabezado-seccion"><div><p class="sobretitulo">REFLEXIÓN DIARIA</p><h2 id="titulo-palabra">Una palabra para hoy</h2></div><span class="etiqueta" id="tipo">Sagrada Escritura</span></div>
+      <div class="controles-busqueda">
+        <label class="buscador"><span aria-hidden="true">⌕</span><input id="buscador" type="search" placeholder="Buscar por palabra, tema o fuente…" autocomplete="off"></label>
+        <p id="resultadosBusqueda" class="texto-secundario" aria-live="polite"></p>
+      </div>
+      <div id="categorias" class="categorias" aria-label="Filtrar reflexiones">
+        <button type="button" data-tipo="Todos" class="activo">Todo</button>
+        <button type="button" data-tipo="Sagrada Escritura">Biblia</button>
+        <button type="button" data-tipo="Catecismo">Catecismo</button>
+        <button type="button" data-tipo="Santos">Santos</button>
+        <button type="button" data-tipo="Magisterio">Magisterio</button>
+      </div>
+      <article class="tarjeta-palabra">
+        <div class="ornamento" aria-hidden="true">“</div>
+        <p id="versiculo" class="frase">El Señor es mi pastor, nada me falta.</p>
+        <p id="fuente" class="fuente">Salmo 23, 1</p>
+        <div class="acciones">
+          <button id="botonCatequesis" class="boton-principal" type="button">Leer reflexión</button>
+          <button id="otraFrase" class="boton-secundario" type="button">Otra reflexión ↻</button>
+          <button id="guardarFavorito" class="boton-secundario" type="button" aria-pressed="false">♡ Guardar</button>
         </div>
-
-
-        <!-- CATEGORÍAS -->
-
-        <nav id="categorias">
-
-            <button data-tipo="Todos">
-                Todos
-            </button>
-
-            <button data-tipo="Sagrada Escritura">
-                Biblia
-            </button>
-
-            <button data-tipo="Catecismo">
-                Catecismo
-            </button>
-
-            <button data-tipo="Santos">
-                Santos
-            </button>
-
-            <button data-tipo="Magisterio">
-                Magisterio
-            </button>
-
-        </nav>
-
-
-        <!-- TARJETA PRINCIPAL -->
-
-        <section class="tarjetaPrincipal">
-
-            <p id="tipo"></p>
-
-            <button id="versiculo"></button>
-
-            <p id="fuente"></p>
-
-            <div class="acciones">
-
-                <button id="botonCatequesis">
-                    Ver catequesis
-                </button>
-
-                <button id="otraFrase">
-                    Otra frase
-                </button>
-
-                <button id="guardarFavorito">
-                    ♡ Guardar favorito
-                </button>
-
-                <button id="verFavoritos">
-                    Mis favoritos
-                </button>
-
-            </div>
-
-        </section>
-
-
-        <!-- CATEQUESIS -->
-
-        <section id="catequesis" hidden>
-
-            <h2 id="tituloCatequesis"></h2>
-
-            <p id="textoCatequesis"></p>
-
-            <h3>Fundamento doctrinal</h3>
-
-            <p id="fundamento"></p>
-
-            <a id="enlaceOficial"
-               target="_blank"
-               rel="noopener noreferrer">
-
-                Consultar fuente oficial
-
-            </a>
-
-            <p class="referencia">
-                Reflexión catequética de carácter formativo.
-            </p>
-
-            <div class="acciones">
-
-                <button id="compartirWhatsApp">
-                    Compartir por WhatsApp
-                </button>
-
-                <button id="copiarCatequesis">
-                    Copiar catequesis
-                </button>
-
-            </div>
-
-            <p id="mensajeCopia" aria-live="polite"></p>
-
-        </section>
-
-
-        <!-- FAVORITOS -->
-
-        <section id="listaFavoritos" hidden>
-
-            <h2>Mis favoritos</h2>
-
-            <div id="favoritosContenido"></div>
-
-        </section>
-
-
-        <!-- EVANGELIO DEL DÍA -->
-
-        <section class="seccionVerbum" id="evangelio">
-
-            <span class="etiqueta">
-                Liturgia de la Palabra
-            </span>
-
-            <h2>Evangelio del día</h2>
-
-            <p>
-                Escucha, medita y lleva a tu vida
-                la Palabra de Dios.
-            </p>
-
-            <a class="botonEnlace"
-               href="https://www.vaticannews.va/es/evangelio-de-hoy.html"
-               target="_blank"
-               rel="noopener noreferrer">
-
-                Leer Evangelio de hoy
-
-            </a>
-
-            <p class="referencia">
-                Fuente: Vatican News
-            </p>
-
-        </section>
-
-
-        <!-- SANTO DEL DÍA -->
-
-        <section class="seccionVerbum" id="santos">
-
-            <span class="etiqueta">
-                Testigos de la fe
-            </span>
-
-            <h2>Santo del día</h2>
-
-            <p>
-                Conoce a quienes hicieron de su vida
-                una respuesta al amor de Dios.
-            </p>
-
-            <a class="botonEnlace"
-               href="https://www.vaticannews.va/es/santos.html"
-               target="_blank"
-               rel="noopener noreferrer">
-
-                Conocer al santo de hoy
-
-            </a>
-
-            <p class="referencia">
-                Fuente: Vatican News
-            </p>
-
-        </section>
-
-
-        <!-- BIBLIOTECA CATÓLICA -->
-
-        <section class="seccionVerbum" id="biblioteca">
-
-            <span class="etiqueta">
-                Formación católica
-            </span>
-
-            <h2>Biblioteca de la Iglesia</h2>
-
-            <p>
-                Conoce, estudia y profundiza en nuestra fe.
-            </p>
-
-            <input
-                type="search"
-                id="buscarDocumento"
-                placeholder="Buscar documento o autor..."
-                aria-label="Buscar documento"
-            >
-
-            <div id="documentosBiblioteca"></div>
-
-        </section>
-
-
-        <!-- ORACIONES -->
-
-        <section class="seccionVerbum" id="oraciones">
-
-            <span class="etiqueta">
-                Vida de oración
-            </span>
-
-            <h2>Oraciones</h2>
-
-
-            <!-- PADRE NUESTRO -->
-
-            <details class="oracion">
-
-                <summary>Padre nuestro</summary>
-
-                <p>
-                    Padre nuestro, que estás en el cielo,
-                    santificado sea tu nombre;
-                    venga a nosotros tu reino;
-                    hágase tu voluntad en la tierra
-                    como en el cielo.
-                </p>
-
-                <p>
-                    Danos hoy nuestro pan de cada día;
-                    perdona nuestras ofensas,
-                    como también nosotros perdonamos
-                    a los que nos ofenden;
-                    no nos dejes caer en la tentación
-                    y líbranos del mal. Amén.
-                </p>
-
-            </details>
-
-
-            <!-- AVE MARÍA -->
-
-            <details class="oracion">
-
-                <summary>Ave María</summary>
-
-                <p>
-                    Dios te salve, María, llena eres de gracia;
-                    el Señor es contigo.
-                    Bendita tú eres entre todas las mujeres,
-                    y bendito es el fruto de tu vientre, Jesús.
-                </p>
-
-                <p>
-                    Santa María, Madre de Dios,
-                    ruega por nosotros, pecadores,
-                    ahora y en la hora de nuestra muerte.
-                    Amén.
-                </p>
-
-            </details>
-
-
-            <!-- GLORIA -->
-
-            <details class="oracion">
-
-                <summary>Gloria</summary>
-
-                <p>
-                    Gloria al Padre, y al Hijo,
-                    y al Espíritu Santo.
-                    Como era en el principio,
-                    ahora y siempre,
-                    por los siglos de los siglos. Amén.
-                </p>
-
-            </details>
-
-
-            <!-- SANTO ROSARIO -->
-
-            <div class="rosario">
-
-                <h2>Santo Rosario</h2>
-
-                <p>
-                    Comienza con la señal de la cruz
-                    y las oraciones iniciales.
-                </p>
-
-                <h3 id="tipoMisterio"></h3>
-
-                <p id="nombreMisterio"></p>
-
-                <p id="guiaRosario"></p>
-
-                <div id="cuentasRosario"></div>
-
-                <p id="contadorRosario"
-                   aria-live="polite">
-                </p>
-
-                <button id="rezarAveMaria">
-                    He rezado un Ave María
-                </button>
-
-                <button id="siguienteMisterio">
-                    Siguiente misterio
-                </button>
-
-                <button id="reiniciarRosario">
-                    Reiniciar
-                </button>
-
-                <p>
-
-                    <a href="https://press.vatican.va/special/rosary/documents/misteri_sp.html"
-                       target="_blank"
-                       rel="noopener noreferrer">
-
-                        Consultar guía completa del Rosario
-
-                    </a>
-
-                </p>
-
-            </div>
-
-        </section>
-
-    </main>
-
-
-    <!-- PIE DE PÁGINA -->
-
-    <footer class="piePagina">
-
-        <h3>Verbum</h3>
-
-        <p>Palabra para tu vida</p>
-
-        <p>Escritura · Tradición · Magisterio</p>
-
-        <p>
-            Proyecto independiente de formación católica.
-        </p>
-
-        <p>
-            Desarrollado al servicio de la evangelización.
-        </p>
-
-    </footer>
-
-
-    <!-- ARCHIVOS JAVASCRIPT -->
-
-    <script src="contenido.js"></script>
-
-    <script src="script.js"></script>
-
-    <script src="liturgia.js"></script>
-
-    <script src="biblioteca.js"></script>
-
-    <script src="oraciones.js"></script>
-
+        <div id="catequesis" class="catequesis" hidden>
+          <h3 id="tituloCatequesis"></h3>
+          <p id="textoCatequesis"></p>
+          <div class="fundamento"><h4>Para profundizar</h4><p id="fundamento"></p><p class="nota-doctrinal">Esta sección ofrece una explicación formativa. No sustituye el texto bíblico ni constituye por sí misma una definición oficial del Magisterio.</p><a id="enlaceOficial" href="https://www.vatican.va/archive/catechism_sp/index_sp.html" target="_blank" rel="noopener noreferrer">Consultar fuente de la Iglesia ↗</a></div>
+          <div class="acciones"><button id="compartirWhatsApp" class="boton-secundario" type="button">Compartir</button><button id="copiarCatequesis" class="boton-secundario" type="button">Copiar reflexión</button></div>
+          <p id="mensajeCopia" class="texto-secundario" aria-live="polite"></p>
+        </div>
+      </article>
+      <div class="favoritos-cabecera"><h3>Mis favoritos</h3><button id="verFavoritos" class="enlace-boton" type="button">Mostrar favoritos</button></div>
+      <section id="listaFavoritos" class="lista-favoritos" hidden aria-label="Reflexiones favoritas"><div id="favoritosContenido"></div></section>
+    </section>
+
+    <section id="evangelio" class="seccion seccion-dos">
+      <div class="encabezado-seccion"><div><p class="sobretitulo">LA PALABRA DE DIOS</p><h2>El Evangelio de hoy</h2></div><span class="icono-seccion">✝</span></div>
+      <p>Lee la lectura del día y dedica unos minutos a meditarla. El enlace te lleva a una fuente católica externa para consultar el texto actualizado.</p>
+      <a class="tarjeta-enlace" href="https://www.vaticannews.va/es/evangelio-de-hoy.html" target="_blank" rel="noopener noreferrer"><span><strong>Evangelio del día</strong><small>Vatican News · español</small></span><b>↗</b></a>
+      <p class="texto-secundario">Sugerencia: lee el pasaje despacio, identifica qué te dice Jesús y termina con una oración.</p>
+    </section>
+
+    <section id="santos" class="seccion seccion-dos">
+      <div class="encabezado-seccion"><div><p class="sobretitulo">TESTIGOS DE CRISTO</p><h2>Conoce a los santos</h2></div><span class="icono-seccion">✧</span></div>
+      <p>La vida de los santos nos recuerda que el Evangelio puede hacerse vida en cualquier época y vocación.</p>
+      <a class="tarjeta-enlace" href="https://www.vaticannews.va/es/santos.html" target="_blank" rel="noopener noreferrer"><span><strong>Santo del día y sus historias</strong><small>Vatican News · español</small></span><b>↗</b></a>
+    </section>
+
+    <section id="biblioteca" class="seccion">
+      <div class="encabezado-seccion"><div><p class="sobretitulo">FORMACIÓN</p><h2>Biblioteca de la fe</h2></div><span class="icono-seccion">▤</span></div>
+      <p>Una pequeña colección de fuentes para estudiar y consultar directamente.</p>
+      <label class="buscador"><span aria-hidden="true">⌕</span><input id="buscarDocumento" type="search" placeholder="Buscar en la biblioteca…" autocomplete="off"></label>
+      <div id="documentosBiblioteca" class="biblioteca-lista"></div>
+    </section>
+
+    <section id="oraciones" class="seccion">
+      <div class="encabezado-seccion"><div><p class="sobretitulo">VIDA DE ORACIÓN</p><h2>Ora con la Iglesia</h2></div><span class="icono-seccion">☼</span></div>
+      <p class="texto-secundario">Oraciones tradicionales para acompañar tu encuentro con Dios.</p>
+      <div id="listaOraciones" class="oraciones-lista"></div>
+      <div class="rosario">
+        <p class="sobretitulo">GUÍA DEL SANTO ROSARIO</p><h3 id="tipoMisterio">Misterios gozosos</h3><p id="nombreMisterio">La Encarnación del Hijo de Dios</p><p id="guiaRosario" class="texto-secundario">Contempla el misterio y presenta a Dios tus intenciones.</p>
+        <div class="progreso-rosario"><span id="contadorRosario">Ave María 0 de 10</span><div class="barra-progreso"><span id="barraRosario"></span></div></div>
+        <div class="acciones"><button id="rezarAveMaria" class="boton-principal" type="button">Rezar un Ave María</button><button id="siguienteMisterio" class="boton-secundario" type="button">Siguiente misterio</button><button id="reiniciarRosario" class="boton-secundario" type="button">Reiniciar</button></div>
+        <p class="texto-secundario">Esta guía acompaña el conteo; puedes rezar cada oración en voz alta o en silencio. <a href="https://press.vatican.va/special/rosary/documents/misteri_sp.html" target="_blank" rel="noopener noreferrer">Consultar los misterios en el Vaticano ↗</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <a class="marca marca-pie" href="#inicio"><img src="icono.svg" alt="" width="30" height="30"><span>Verbum</span></a>
+    <p>Un proyecto independiente y gratuito de formación católica.</p>
+    <p class="texto-secundario">Las citas y enlaces se ofrecen para facilitar la consulta de fuentes. Verbum no es una aplicación oficial de la Santa Sede.</p>
+    <a href="#inicio">Volver al inicio ↑</a>
+  </footer>
+  <script src="contenido.js"></script>
+  <script src="liturgia.js"></script>
+  <script src="biblioteca.js"></script>
+  <script src="oraciones.js"></script>
+  <script src="script.js"></script>
 </body>
-
 </html>

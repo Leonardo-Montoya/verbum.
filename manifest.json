@@ -1,25 +1,31 @@
-
 {
-    "name": "Verbum - Palabra para tu vida",
-    "short_name": "Verbum",
-    "description": "Escritura, Tradición y Magisterio",
-    "lang": "es-MX",
-    "id": "./",
-    "start_url": "./index.html",
-    "scope": "./",
-    "display": "standalone",
-    "background_color": "#dce5dc",
-    "theme_color": "#345b48",
-    "icons": [
-        {
-            "src": "icono-192.png",
-            "sizes": "192x192",
-            "type": "image/png"
-        },
-        {
-            "src": "icono-512.png",
-            "sizes": "512x512",
-            "type": "image/png"
-        }
-    ]
+  "name": "Verbum — Palabra para tu vida",
+  "short_name": "Verbum",
+  "description": "Un espacio gratuito para conocer, profundizar y vivir la fe católica.",
+  "lang": "es-MX",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f5f0",
+  "theme_color": "#345b48",
+  "icons": [
+    {
+      "src": "icono-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icono-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icono-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
 }
