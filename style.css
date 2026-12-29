@@ -442,3 +442,167 @@ body.oscuro #categorias button.activo {
     font-size: 17px;
     margin: 10px 0 0;
 }
+/* SECCIONES DE VERBUM */
+
+.seccionVerbum {
+    max-width: 750px;
+    margin: 25px auto;
+    padding: 30px;
+    background-color: var(--tarjeta);
+    border-radius: 20px;
+    text-align: left;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.seccionVerbum h2 {
+    color: var(--principal);
+    font-size: 26px;
+}
+
+.seccionVerbum p {
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.etiqueta {
+    color: var(--principal);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.botonEnlace {
+    display: inline-block;
+    background-color: var(--principal);
+    color: var(--fondo);
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.seccionVerbum .referencia {
+    font-size: 12px;
+    opacity: 0.7;
+}
+/* MENÚ PRINCIPAL */
+
+html {
+    scroll-behavior: smooth;
+}
+
+.menuPrincipal {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    max-width: 800px;
+    margin: 25px auto;
+    padding: 15px;
+    border-bottom: 1px solid var(--borde);
+}
+
+.menuPrincipal a {
+    color: var(--principal);
+    text-decoration: none;
+    font-size: 14px;
+    padding: 8px;
+}
+
+.menuPrincipal a:hover {
+    text-decoration: underline;
+}
+
+section {
+    scroll-margin-top: 25px;
+}
+/* BIBLIOTECA CATÓLICA */
+
+#buscarDocumento {
+    width: 100%;
+    padding: 14px 18px;
+    background-color: var(--fondo);
+    color: var(--texto);
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+.documento {
+    border: 1px solid var(--borde);
+    padding: 20px;
+    border-radius: 12px;
+    margin: 15px 0;
+}
+
+.documento h3 {
+    color: var(--principal);
+    font-size: 21px;
+    margin: 10px 0;
+}
+
+.documento p {
+    font-size: 15px;
+}
+/* ORACIONES */
+
+.oracion {
+    padding: 15px;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    margin: 12px 0;
+}
+
+.oracion summary {
+    color: var(--principal);
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* ROSARIO INTERACTIVO */
+
+.rosario {
+    margin-top: 30px;
+    padding: 25px 15px;
+    border-top: 1px solid var(--borde);
+    text-align: center;
+}
+
+#tipoMisterio {
+    color: var(--principal);
+}
+
+#nombreMisterio {
+    font-style: italic;
+    font-size: 22px;
+}
+
+#cuentasRosario {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.cuenta {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--principal);
+    transition: background-color 0.2s;
+}
+
+.cuenta.rezada {
+    background-color: var(--principal);
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.rosario a {
+    color: var(--principal);
+}

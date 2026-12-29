@@ -337,3 +337,33 @@ document.getElementById("copiarCatequesis")
             mensaje.textContent = "";
         }, 3000);
     });
+    // REGISTRAR APLICACIÓN PWA
+
+if ("serviceWorker" in navigator) {
+
+    window.addEventListener("load", () => {
+
+        navigator.serviceWorker
+            .register("./sw.js")
+
+            .then(registro => {
+
+                console.log(
+                    "Verbum PWA registrada",
+                    registro
+                );
+
+            })
+
+            .catch(error => {
+
+                console.error(
+                    "Error al registrar Verbum",
+                    error
+                );
+
+            });
+
+    });
+
+}
