@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verbum</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <button id="modoOscuro" aria-label="Cambiar tema">☾</button>
+
+    <header class="encabezado">
+
+    <div class="logotipo">✝</div>
+
+    <h1>Verbum</h1>
+
+    <h2>Palabra para tu vida</h2>
+
+    <p class="lema">
+        Escritura · Tradición · Magisterio
+    </p>
+
+</header>
+
+    <p id="fecha"></p>
+    <div class="calendarioLiturgico">
+
+    <span>Calendario litúrgico</span>
+
+    <p id="tiempoLiturgico"></p>
+
+</div>
+
+    <!-- BUSCADOR -->
+
+    <div id="contenedorBuscador">
+        <input
+            type="search"
+            id="buscador"
+            placeholder="Busca un tema, santo o versículo..."
+            aria-label="Buscar contenido"
+        >
+        <p id="resultadosBusqueda"></p>
+    </div>
+
+    <!-- CATEGORÍAS -->
+
+    <nav id="categorias">
+        <button data-tipo="Todos">Todos</button>
+        <button data-tipo="Sagrada Escritura">Biblia</button>
+        <button data-tipo="Catecismo">Catecismo</button>
+        <button data-tipo="Santos">Santos</button>
+        <button data-tipo="Magisterio">Magisterio</button>
+    </nav>
+
+    <!-- FRASE DEL DÍA -->
+<main class="tarjetaPrincipal"></main>
+    <p id="tipo"></p>
+
+    <button id="versiculo"></button>
+
+    <p id="fuente"></p>
+
+    <!-- BOTONES -->
+
+    <button id="botonCatequesis">Ver catequesis</button>
+
+    <button id="otraFrase">Otra frase</button>
+
+    <button id="guardarFavorito">♡ Guardar favorito</button>
+
+    <button id="verFavoritos">Mis favoritos</button></main>
+<div id="accionesCompartir">
+
+    <button id="compartirWhatsApp">
+        Compartir por WhatsApp
+    </button>
+
+    <button id="copiarCatequesis">
+        Copiar catequesis
+    </button>
+
+    <p id="mensajeCopia" role="status"></p>
+
+</div>
+    <!-- CATEQUESIS -->
+
+    <section id="catequesis" hidden>
+
+        <h2 id="tituloCatequesis"></h2>
+
+        <p id="textoCatequesis"></p>
+
+        <h3>Fundamento doctrinal</h3>
+
+        <p id="fundamento"></p>
+        <a id="enlaceOficial"
+   target="_blank"
+   rel="noopener noreferrer">
+    Consultar documento oficial ↗
+</a>
+
+<p class="avisoDoctrinal">
+    Catequesis explicativa de Verbum.
+    No constituye un documento oficial del Magisterio.
+</p>
+
+    </section>
+
+    <!-- FAVORITOS -->
+
+    <section id="listaFavoritos" hidden>
+
+        <h2>Mis favoritos</h2>
+
+        <div id="favoritosContenido"></div>
+
+    </section>
+
+    <!-- JAVASCRIPT -->
+
+  <script src="contenido.js"></script>
+<script src="script.js"></script>
+<script src="liturgia.js"></script>
+
+</body>
+</html>
